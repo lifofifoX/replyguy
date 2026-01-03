@@ -1,0 +1,16 @@
+node_modules/
+.env
+.DS_Store
+*.log
+
+# Sensitive data
+src/data/x-cookies.json
+src/data/analytics.json
+src/data/voice-profile.json
+src/data/hot-accounts.json
+
+# Database
+*.db
+
+# Archive (large)
+archive/

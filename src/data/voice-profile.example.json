@@ -1,0 +1,30 @@
+{
+  "metadata": {
+    "description": "Example voice profile - replace with your own tweet analysis",
+    "generatedAt": null,
+    "totalTweets": 0
+  },
+  "styleMetrics": {
+    "overall": {
+      "averageLength": 100,
+      "punctuation": {
+        "exclamationPerTweet": 0.3,
+        "questionPerTweet": 0.1
+      },
+      "emoji": {
+        "percentTweetsWithEmojis": 20,
+        "topEmojis": []
+      }
+    }
+  },
+  "vocabularyAnalysis": {
+    "topWords": [],
+    "commonPhrases": [],
+    "technicalTerms": []
+  },
+  "promptGuidance": {
+    "summary": "Customize this with your writing style preferences",
+    "toneIndicators": [],
+    "topicAreas": []
+  }
+}

@@ -1,0 +1,23 @@
+{
+  "name": "replyguy",
+  "version": "0.1.0",
+  "description": "Tool-assisted X engagement for maximizing views",
+  "type": "module",
+  "scripts": {
+    "dev": "node --watch src/server.js",
+    "start": "node src/server.js",
+    "find": "node src/scripts/find-opportunities.js",
+    "draft": "node src/scripts/draft-reply.js"
+  },
+  "dependencies": {
+    "axios": "^1.6.0",
+    "better-sqlite3": "^12.5.0",
+    "cheerio": "^1.0.0-rc.12",
+    "dotenv": "^16.3.1",
+    "fast-xml-parser": "^5.3.3",
+    "puppeteer-core": "^24.34.0",
+    "puppeteer-extra": "^3.3.6",
+    "puppeteer-extra-plugin-stealth": "^2.11.2",
+    "rettiwt-api": "^4.2.0"
+  }
+}

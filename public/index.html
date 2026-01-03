@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>replyguy</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <div class="app">
+    <header class="header">
+      <div class="header-left">
+        <h1 class="logo" onclick="window.location.reload()">
+          <span class="logo-x">X</span>
+          <span class="logo-text">replyguy<span class="cursor">_</span></span>
+        </h1>
+        <div class="status" id="scan-status">
+          <span class="status-dot"></span>
+          <span class="status-text">curating</span>
+        </div>
+      </div>
+      <div class="header-right">
+        <div class="counter">
+          <span class="counter-value" id="stat-count">0</span>
+          <span class="counter-label">tweets</span>
+        </div>
+        <a href="/compose.html" class="btn-compose">compose</a>
+        <button class="btn-clear" id="btn-clear" onclick="clearCache()">clear</button>
+      </div>
+    </header>
+
+    <main class="feed" id="opportunities">
+      <div class="loading-state">
+        <span class="loading-text">waiting for curator...</span>
+      </div>
+    </main>
+  </div>
+
+  <!-- Modal -->
+  <div id="reply-modal" class="modal hidden">
+    <div class="modal-backdrop"></div>
+    <div class="modal-panel">
+      <header class="modal-header">
+        <span class="modal-title">draft reply</span>
+        <button class="modal-close" aria-label="Close">&times;</button>
+      </header>
+
+      <div class="modal-body">
+        <article class="original-post">
+          <div class="post-meta">
+            <span class="post-author" id="modal-author">@username</span>
+            <span class="post-followers" id="modal-followers">0 followers</span>
+          </div>
+          <p class="post-text" id="modal-tweet-text"></p>
+          <div class="post-stats" id="modal-metrics"></div>
+        </article>
+
+        <div class="replies-section">
+          <div class="replies-header">
+            <span class="replies-label">generated replies</span>
+            <button id="btn-refresh" class="btn-refresh" title="Regenerate">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M23 4v6h-6M1 20v-6h6M3.51 9a9 9 0 0114.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0020.49 15"/>
+              </svg>
+            </button>
+          </div>
+          <div id="draft-replies" class="replies-list">
+            <div class="replies-loading">generating...</div>
+          </div>
+        </div>
+
+        <div class="compose">
+          <textarea id="custom-reply" placeholder="write your own reply..."></textarea>
+          <div class="compose-meta">
+            <span class="char-count"><span id="char-count">0</span>/280</span>
+          </div>
+        </div>
+      </div>
+
+      <footer class="modal-footer">
+        <a id="btn-view-tweet" class="btn btn-ghost" href="#" target="_blank">view post</a>
+        <div class="modal-actions">
+          <button class="btn btn-ghost" id="btn-copy">copy</button>
+          <a id="btn-open-x" class="btn btn-primary" href="#" target="_blank">
+            reply on X
+            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M7 17L17 7M17 7H7M17 7V17"/>
+            </svg>
+          </a>
+        </div>
+      </footer>
+    </div>
+  </div>
+
+  <!-- Toast container -->
+  <div id="toast-container"></div>
+
+  <script src="/app.js"></script>
+</body>
+</html>
